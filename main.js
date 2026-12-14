@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), main=$('main'),modal=$('dialog'),ic=n=>n?'<svg'+icons[n]:'',esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const btn=(a,label,i='',c='')=>`<button type="button" data-act="${a}" ${a==="help"?'aria-label="คู่มือ"':a==="close"?'aria-label="ปิด"':""} class="${c}">${ic(i)}${label}</button>`
+const btn=(a,label,i='',c='')=>`<button type="button" data-act="${esc(a)}" ${a==="help"?'aria-label="คู่มือ"':a==="close"?'aria-label="ปิด"':""} class="${c}">${ic(i)}${label}</button>`
 const docs=['ใบรับรองผลการเรียน','ปพ.1','รูปถ่ายขนาด 1 นิ้ว 2 ใบ','สำเนาทะเบียนบ้านของบิดา มารดา นักเรียน และผู้ปกครอง']
 const months='มกราคม กุมภาพันธ์ มีนาคม เมษายน พฤษภาคม มิถุนายน กรกฎาคม สิงหาคม กันยายน ตุลาคม พฤศจิกายน ธันวาคม'.split(' ')
 let rec={},d={},step=0,dirty=false,busy=false,rows=[],timer,view=''
